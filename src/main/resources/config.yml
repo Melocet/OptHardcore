@@ -1,0 +1,154 @@
+# OptHardcore configuration
+# https://github.com/Melocet/OptHardcore
+
+# Phase 1 (info pages) UX settings
+gui:
+  # Seconds the "Next" button stays disabled on each info page
+  read-delay-seconds: 10
+  # Seconds the final RED enable button stays disabled on confirm screen
+  confirm-delay-seconds: 5
+
+# Cooldown after death before a player can /hardcore enable again
+re-entry-cooldown-hours: 24
+
+# Auto-abandon hardcore mode for players who haven't logged into the server
+# in this many days. They get a memorial entry marked "abandoned" (not
+# "died") and lose their active leaderboard slot. No cooldown is applied —
+# if they come back they can sign up again. Set to 0 to disable.
+inactivity-days: 7
+# How often the inactivity sweep runs, in hours (also runs once 60s after
+# plugin enable). Minimum 1.
+inactivity-check-hours: 6
+
+# Money given to a player after their hardcore death wipe
+post-wipe-balance: 100.0
+
+# Tier penalties (player picks one, then it's locked in)
+tiers:
+  hard:
+    npc-buy-markup-percent: 20
+    chest-slots: 2          # 0 = chest disabled, 54 = full default
+    pets-disabled: true
+    badge-color: '&c'        # plain red
+    badge-text: 'HARD'
+    # Per-tier survival modifiers (1.0 = vanilla)
+    hunger-mult: 1.5
+    mob-damage-mult: 1.2
+    no-natural-regen: false
+    max-hp: 20               # 20 = 10 hearts (vanilla)
+  insane:
+    npc-buy-markup-percent: 120
+    chest-slots: 0
+    pets-disabled: true
+    badge-color: '&4&l'      # bold dark red
+    badge-text: '☠ INSANE ☠'
+    hunger-mult: 2.5
+    mob-damage-mult: 1.5
+    no-natural-regen: true
+    max-hp: 20
+
+# Survival-day badges (cumulative tag suffix)
+badges:
+  - days: 7
+    suffix: ' [7d]'
+  - days: 30
+    suffix: ' [30d]'
+  - days: 100
+    suffix: ' [100d]'
+  - days: 365
+    suffix: ' [LEGEND]'
+
+# Death broadcast (server-wide)
+death-broadcast:
+  enabled: true
+  format: '&c☠ &lHARDCORE %player%&c has fallen at %x%, %z% &7(survived %days% days)'
+
+# Backup retention per player (newest N kept, older deleted)
+backup:
+  keep-per-player: 5
+
+# Default PvP toggle for new hardcore signup (player can toggle later)
+pvp-default: true
+
+# Resource pack pushed to hardcore players to render hardcore-style hearts.
+# Paper does not expose a per-player setHardcore() so we do this client-side
+# via a tiny override pack. The pack must be hosted publicly (HTTPS) and the
+# SHA-1 must match the bytes of the served file exactly.
+#
+# Example layout - put hardcore_full.png + friends inside:
+#   hardcore-hearts.zip
+#   ├── pack.mcmeta
+#   └── assets/minecraft/textures/gui/sprites/hud/heart/
+#         (full.png, full_blinking.png, half.png, half_blinking.png,
+#          and their _container variants - copy the vanilla "hardcore_*"
+#          textures over the normal names)
+resource-pack:
+  enabled: false
+  url: ''
+  sha1: ''
+  prompt: 'Hardcore hearts texture'
+  required: false
+
+# Per-player hardcore-hearts via NMS reflection. Hijacks the JoinGame packet
+# right before it is sent and flips the hardcore flag for hardcore players.
+# Player must re-login after /hardcore activation for hearts to update.
+# Disable if a Paper update breaks the reflection - we fall back to vanilla
+# hearts (or the resource-pack route above).
+hearts-injection:
+  enabled: true
+
+# Embedded HTTP endpoint that serves stats.json to the SplitCraft website.
+# Path: GET /hardcore/stats
+# Open the chosen port in your MC host's firewall (e.g. ufw allow 8081/tcp).
+http:
+  enabled: true
+  port: 8081
+  bind: '0.0.0.0'
+
+
+# Bans — optional consequences for hardcore events. Each trigger is
+# off by default; turn on whatever fits your server's hardcore tone.
+# Backend chain: LiteBans → EssentialsX → vanilla Bukkit ban list.
+# Force a specific backend with `backend: litebans | essentials | vanilla`,
+# or leave on `auto` to detect what's loaded.
+bans:
+  backend: auto
+  on-death:
+    enabled: false
+    # Per-tier ban duration. Default applies if a tier isn't listed.
+    duration-hours:
+      default: 24
+      hard: 24
+      insane: 72
+      custom: 24
+    reason: "Hardcore death — temporary ban for {hours}h"
+  on-disqualify:
+    enabled: false
+    # Permanent ban (true) or temp ban with duration-hours.
+    permanent: true
+    duration-hours: 168
+    reason: "Disqualified from hardcore: {why}"
+  on-inactivity:
+    # If true, inactive hardcore players ALSO get banned for slot reclaim.
+    # Most servers want this off (memorial entry is the only consequence).
+    enabled: false
+    duration-hours: 24
+    reason: "Inactive {days}d — slot reclaimed"
+
+# Block teleport-style commands in dimensions where the player shouldn't
+# be able to bail out instantly (nether, end). They have to walk back out.
+world-restrictions:
+  worlds:
+    - world_nether
+    - world_the_end
+  blocked-commands:
+    - spawn
+    - warp
+    - tpa
+    - tpaccept
+    - tpdeny
+    - tpahere
+    - home
+    - sethome
+  # Players with this permission bypass the restriction (staff teleporting in).
+  bypass-permission: hardcore.world-restrictions.bypass

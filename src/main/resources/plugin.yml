@@ -1,0 +1,32 @@
+name: OptHardcore
+version: ${project.version}
+main: dev.opthardcore.HardcorePlugin
+api-version: '1.21'
+author: Melocet
+description: Opt-in hardcore mode — players choose to start a hardcore run with tier penalties, full death backup, restore, memorial, and configurable bans.
+
+softdepend:
+  - Vault
+  - Essentials
+  - LuckPerms
+  - PlaceholderAPI
+  - LiteBans
+  - ProtocolLib
+
+commands:
+  hardcore:
+    description: Open the hardcore sign-up GUI, view status, or toggle PvP.
+    usage: /hardcore [pvp on|off]
+  hardcoreadmin:
+    description: Hardcore admin commands (restore, top, disqualify, listbackups, wipeall).
+    usage: /hardcoreadmin <restore|top|disqualify|listbackups|checkinactive|wipeall> [args]
+    aliases: [hca, ophcadmin]
+    permission: hardcore.admin
+
+permissions:
+  hardcore.use:
+    default: true
+    description: Open the hardcore sign-up GUI.
+  hardcore.admin:
+    default: op
+    description: Restore players from backup, disqualify, view all backups, manage hardcore data.

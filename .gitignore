@@ -1,0 +1,14 @@
+target/
+*.class
+*.jar
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+build/
+out/
+.gradle/
+dependency-reduced-pom.xml
+.DS_Store
