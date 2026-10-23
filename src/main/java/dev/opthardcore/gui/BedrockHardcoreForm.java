@@ -20,12 +20,12 @@ import java.util.EnumSet;
  * Bedrock-native hardcore sign-up using Cumulus forms.
  *
  * Flow:
- *   openIntro      — intro form summarising hardcore + difficulty buttons
- *   openDifficulty — same as intro but skips the lore (for direct callers)
- *   openConfirm    — ModalForm: Confirm / Cancel, then activates the tier
+ *   openIntro - intro form summarising hardcore + difficulty buttons
+ *   openDifficulty - same as intro but skips the lore (for direct callers)
+ *   openConfirm - ModalForm: Confirm / Cancel, then activates the tier
  *
  * CUSTOM tier is intentionally not implemented as a form. Bedrock players
- * who pick CUSTOM get routed to the chest CustomGui — the modifier toggle
+ * who pick CUSTOM get routed to the chest CustomGui - the modifier toggle
  * matrix doesn't translate cleanly into a single form and CUSTOM is rare.
  */
 public final class BedrockHardcoreForm {
@@ -81,7 +81,7 @@ public final class BedrockHardcoreForm {
     }
 
     public static void openDifficulty(HardcorePlugin plugin, Player p) {
-        // Same surface as the intro — re-uses the form so the player
+        // Same surface as the intro - re-uses the form so the player
         // always sees the warnings before choosing.
         openIntro(plugin, p);
     }
@@ -154,7 +154,7 @@ public final class BedrockHardcoreForm {
     public static void openCustom(HardcorePlugin plugin, Player p,
                                    EnumSet<HardcoreData.Modifier> selected,
                                    boolean pvpEnabled) {
-        // Toggle order — must match indices read in the result handler.
+        // Toggle order - must match indices read in the result handler.
         boolean tNpc20  = selected.contains(HardcoreData.Modifier.NPC_MARKUP_20);
         boolean tNpc120 = selected.contains(HardcoreData.Modifier.NPC_MARKUP_120);
         boolean tChest2 = selected.contains(HardcoreData.Modifier.CHEST_2_SLOT);
@@ -165,7 +165,7 @@ public final class BedrockHardcoreForm {
                 .title("§e⚙ Custom Hardcore")
                 .label("§7Pick the modifiers you want. Death still wipes everything.")
                 .toggle("§6NPC Markup +20% §7(pay 20% extra at admin shops)", tNpc20)
-                .toggle("§4NPC Markup +120% §7(2.2× cost — overrides +20%)", tNpc120)
+                .toggle("§4NPC Markup +120% §7(2.2× cost - overrides +20%)", tNpc120)
                 .toggle("§6/chest §climited to 2 slots", tChest2)
                 .toggle("§4/chest §cdisabled §7(overrides 2-slot)", tChestX)
                 .toggle("§6/pets §cdisabled", tPetsX)

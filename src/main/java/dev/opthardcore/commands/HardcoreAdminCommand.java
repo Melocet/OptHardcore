@@ -282,7 +282,7 @@ public class HardcoreAdminCommand implements CommandExecutor, TabCompleter {
         }
 
         Messages.sendSuccess(sender, "&aDisqualified &f" + name
-                + "&a — moved to memorial (" + reason + "). Ban backend: &f"
+                + "&a - moved to memorial (" + reason + "). Ban backend: &f"
                 + (plugin.banService() == null ? "n/a" : plugin.banService().activeBackendName()));
     }
 

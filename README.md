@@ -1,7 +1,7 @@
 # OptHardcore
 
 Opt-in hardcore mode for Paper servers. Players choose to start a hardcore
-run, pick a difficulty tier, and lose **everything** when they die — but
+run, pick a difficulty tier, and lose **everything** when they die - but
 nobody is forced into it. The rest of the server keeps playing normal
 survival.
 
@@ -12,34 +12,34 @@ constraint.
 
 ## What it does
 
-- **Opt-in via `/hardcore`** — players walk through a sign-up GUI that
+- **Opt-in via `/hardcore`** - players walk through a sign-up GUI that
   explains the rules, picks a tier (HARD, INSANE, or CUSTOM), and gates the
   enable button behind a read delay so nobody dies to a misclick.
-- **Death wipes everything** — inventory, ender chest, claims, balance,
+- **Death wipes everything** - inventory, ender chest, claims, balance,
   pets, shops, Essentials homes, all wiped through a chain of pluggable
   `BackupHandler`s. Each handler self-detects its plugin via Vault /
   plugin manager and skips quietly if absent.
-- **Backups are restorable** — admins can `/hardcoreadmin restore <player>
+- **Backups are restorable** - admins can `/hardcoreadmin restore <player>
   [backup]` to undo a death (or a wrongly-wiped player). Backups are kept
   per-player with a configurable retention.
-- **Memorial board** — every death is logged with tier, days survived,
+- **Memorial board** - every death is logged with tier, days survived,
   and location. Disqualified players (cheating, abandoned, rule break)
   get a separate marker so the memorial doesn't double as a hall of shame.
-- **Inactivity sweep** — players who stop logging in for 7 days (configurable)
+- **Inactivity sweep** - players who stop logging in for 7 days (configurable)
   are automatically removed from the active leaderboard and recorded as
   abandoned. Sweep runs at boot and every 6 hours.
-- **Optional bans** — death, disqualification, or inactivity can each
+- **Optional bans** - death, disqualification, or inactivity can each
   trigger a temporary or permanent ban. Backend chain: LiteBans →
   EssentialsX → vanilla Bukkit ban list. Off by default.
-- **Tier penalties** — HARD has stricter hunger and damage; INSANE doubles
+- **Tier penalties** - HARD has stricter hunger and damage; INSANE doubles
   down with no natural regen. CUSTOM lets players mix-and-match modifiers.
-- **Hardcore hearts client-side** — reflective NMS injection flips the
+- **Hardcore hearts client-side** - reflective NMS injection flips the
   hardcore-rendering flag per-player so HARDCORE players see the spiked
   hearts without the world being hardcore. Falls back gracefully on
   unsupported Paper builds.
-- **Stats JSON endpoint** — embedded HTTP server exposes active /
+- **Stats JSON endpoint** - embedded HTTP server exposes active /
   memorial / inactivity data at `GET /hardcore/stats` for your website.
-- **PlaceholderAPI** — `%hardcore_status%`, `%hardcore_tier%`,
+- **PlaceholderAPI** - `%hardcore_status%`, `%hardcore_tier%`,
   `%hardcore_days%`, etc. for chat formatters and TAB.
 
 ---
@@ -52,7 +52,7 @@ constraint.
 4. Admins use `/hardcoreadmin` for restore / top / disqualify / wipeall.
 
 No required dependencies. Vault, EssentialsX, LuckPerms, PlaceholderAPI,
-LiteBans, and ProtocolLib are all soft-deps — if loaded, they integrate
+LiteBans, and ProtocolLib are all soft-deps - if loaded, they integrate
 automatically.
 
 ---
@@ -71,7 +71,7 @@ automatically.
 | `/hardcoreadmin disqualify <player> [reason]` | Move to memorial + optional ban |
 | `/hardcoreadmin export` | Force-rewrite `stats.json` |
 | `/hardcoreadmin reload` | Reload config |
-| `/hardcoreadmin wipeall confirm` | **Destructive** — clear all data |
+| `/hardcoreadmin wipeall confirm` | **Destructive** - clear all data |
 
 ---
 
@@ -89,7 +89,7 @@ bans:
       hard: 24
       insane: 72
       custom: 24
-    reason: "Hardcore death — temporary ban for {hours}h"
+    reason: "Hardcore death - temporary ban for {hours}h"
   on-disqualify:
     enabled: false
     permanent: true
@@ -98,7 +98,7 @@ bans:
   on-inactivity:
     enabled: false
     duration-hours: 24
-    reason: "Inactive {days}d — slot reclaimed"
+    reason: "Inactive {days}d - slot reclaimed"
 ```
 
 - **`auto`** detects LiteBans → EssentialsX → vanilla, in that order.

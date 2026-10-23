@@ -3,7 +3,7 @@ version: ${project.version}
 main: dev.opthardcore.HardcorePlugin
 api-version: '1.21'
 author: Melocet
-description: Opt-in hardcore mode — players choose to start a hardcore run with tier penalties, full death backup, restore, memorial, and configurable bans.
+description: Opt-in hardcore mode - players choose to start a hardcore run with tier penalties, full death backup, restore, memorial, and configurable bans.
 
 softdepend:
   - Vault

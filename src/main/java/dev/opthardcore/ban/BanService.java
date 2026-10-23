@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit;
  * chain: LiteBans → EssentialsX → vanilla {@link BanList}.
  *
  * Triggers are wired by other services (DeathListener, admin disqualify,
- * InactivityService) — each looks up its own toggle in config:
+ * InactivityService) - each looks up its own toggle in config:
  *
  *   bans.on-death.enabled          (default: false)
  *   bans.on-death.duration-hours   per-tier map (HARD: 24, INSANE: 72, CUSTOM: 24)
@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit;
  *
  * Backend selection happens once at startup. If the preferred backend
  * (LiteBans) is loaded but its commands fail at ban time, the call still
- * propagates upward — we don't silently fall through to vanilla because
+ * propagates upward - we don't silently fall through to vanilla because
  * that would split ban records across systems.
  */
 public class BanService {
@@ -75,7 +75,7 @@ public class BanService {
         long hours = lookupDeathHours(tier);
         if (hours <= 0) return;
         String reason = plugin.getConfig().getString("bans.on-death.reason",
-                "Hardcore death — temporary ban for {hours}h")
+                "Hardcore death - temporary ban for {hours}h")
                 .replace("{hours}", String.valueOf(hours));
         applyBan(uuid, name, reason, hours);
     }
@@ -95,7 +95,7 @@ public class BanService {
         if (!plugin.getConfig().getBoolean("bans.on-inactivity.enabled", false)) return;
         long hours = plugin.getConfig().getLong("bans.on-inactivity.duration-hours", 24L);
         String reason = plugin.getConfig().getString("bans.on-inactivity.reason",
-                "Inactive {days}d — slot reclaimed")
+                "Inactive {days}d - slot reclaimed")
                 .replace("{days}", String.valueOf(inactiveDays));
         applyBan(uuid, name, reason, hours);
     }
@@ -152,7 +152,7 @@ public class BanService {
         op.banPlayer(reason, expiry, "OptHardcore");
         plugin.getLogger().info("[bans] vanilla ban: " + key
                 + (expiry == null ? " (permanent)" : " until " + EXPIRY_FMT.format(expiry))
-                + " — " + reason);
+                + " - " + reason);
     }
 
     private void dispatchConsole(String cmd) {
@@ -162,7 +162,7 @@ public class BanService {
                 plugin.getLogger().info("[bans] dispatched: /" + cmd);
             } catch (Throwable t) {
                 plugin.getLogger().warning("[bans] failed to dispatch /" + cmd
-                        + " — " + t.getClass().getSimpleName() + ": " + t.getMessage());
+                        + " - " + t.getClass().getSimpleName() + ": " + t.getMessage());
             }
         });
     }

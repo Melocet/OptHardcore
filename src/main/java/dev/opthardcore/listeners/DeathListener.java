@@ -62,7 +62,7 @@ public class DeathListener implements Listener {
             plugin.broadcastService().announceDeath(p, survived);
             plugin.hardcoreManager().refreshVisuals(p);
             plugin.statsExporter().exportNow();
-            // Optional post-death ban — gated by bans.on-death.enabled.
+            // Optional post-death ban - gated by bans.on-death.enabled.
             // Tier passes through so the backend can pick a per-tier duration.
             if (plugin.banService() != null) {
                 plugin.banService().banForDeath(p.getUniqueId(), p.getName(), diedTier);

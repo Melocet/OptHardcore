@@ -19,11 +19,11 @@ import java.util.UUID;
  *
  * Sweep is run async on a scheduled interval and once on plugin enable
  * (delayed so other systems finish loading). Affected players are recorded
- * to the memorial as ABANDONED (not killed) — same leaderboard slot,
+ * to the memorial as ABANDONED (not killed) - same leaderboard slot,
  * different reason. Cooldown is intentionally NOT applied: an abandoner
  * who comes back can re-sign-up immediately, since they didn't die.
  *
- * Only the OfflinePlayer.getLastPlayed() timestamp is consulted — no extra
+ * Only the OfflinePlayer.getLastPlayed() timestamp is consulted - no extra
  * persistence required. Online players are always skipped.
  */
 public class InactivityService {
@@ -87,7 +87,7 @@ public class InactivityService {
             );
 
             // Custom deactivation: clear hardcore state but do NOT apply the
-            // death cooldown — they abandoned, not died.
+            // death cooldown - they abandoned, not died.
             d.setTier(null);
             d.customModifiers().clear();
             d.setEnteredAtMillis(0);

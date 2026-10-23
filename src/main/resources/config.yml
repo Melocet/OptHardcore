@@ -13,7 +13,7 @@ re-entry-cooldown-hours: 24
 
 # Auto-abandon hardcore mode for players who haven't logged into the server
 # in this many days. They get a memorial entry marked "abandoned" (not
-# "died") and lose their active leaderboard slot. No cooldown is applied —
+# "died") and lose their active leaderboard slot. No cooldown is applied -
 # if they come back they can sign up again. Set to 0 to disable.
 inactivity-days: 7
 # How often the inactivity sweep runs, in hours (also runs once 60s after
@@ -106,7 +106,7 @@ http:
   bind: '0.0.0.0'
 
 
-# Bans — optional consequences for hardcore events. Each trigger is
+# Bans - optional consequences for hardcore events. Each trigger is
 # off by default; turn on whatever fits your server's hardcore tone.
 # Backend chain: LiteBans → EssentialsX → vanilla Bukkit ban list.
 # Force a specific backend with `backend: litebans | essentials | vanilla`,
@@ -121,7 +121,7 @@ bans:
       hard: 24
       insane: 72
       custom: 24
-    reason: "Hardcore death — temporary ban for {hours}h"
+    reason: "Hardcore death - temporary ban for {hours}h"
   on-disqualify:
     enabled: false
     # Permanent ban (true) or temp ban with duration-hours.
@@ -133,7 +133,7 @@ bans:
     # Most servers want this off (memorial entry is the only consequence).
     enabled: false
     duration-hours: 24
-    reason: "Inactive {days}d — slot reclaimed"
+    reason: "Inactive {days}d - slot reclaimed"
 
 # Block teleport-style commands in dimensions where the player shouldn't
 # be able to bail out instantly (nether, end). They have to walk back out.

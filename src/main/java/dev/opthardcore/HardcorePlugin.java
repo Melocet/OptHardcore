@@ -79,7 +79,7 @@ public class HardcorePlugin extends JavaPlugin {
         banService = new BanService(this);
 
         // Backup chain. Each handler self-detects its dependency via
-        // isAvailable() — missing plugins → handler skipped, no errors.
+        // isAvailable() - missing plugins → handler skipped, no errors.
         double postWipe = getConfig().getDouble("post-wipe-balance", 100.0);
         List<BackupHandler> handlers = new ArrayList<>();
         handlers.add(new InventoryHandler(getLogger()));

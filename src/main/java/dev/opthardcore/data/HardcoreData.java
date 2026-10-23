@@ -51,7 +51,7 @@ public class HardcoreData {
     public long cooldownUntilMillis() { return cooldownUntilMillis; }
     public void setCooldownUntilMillis(long v) { this.cooldownUntilMillis = v; }
 
-    /** True when tier != null and not in cooldown — i.e. the player IS hardcore right now. */
+    /** True when tier != null and not in cooldown - i.e. the player IS hardcore right now. */
     public boolean isActive() {
         return tier != null;
     }
